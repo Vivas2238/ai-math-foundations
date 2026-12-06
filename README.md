@@ -7,7 +7,16 @@
 
 First-principles numerical linear algebra, reverse-mode scalar automatic differentiation, and pure-NumPy physics kernels for subsurface porous-media flow (2D Darcy) and orbital mechanics (Keplerian / SGP4), engineered for deterministic CPU-only execution under a `< 2 GB` memory footprint.
 
-## Scope & Architecture
+## Problem Statement
+
+Modern machine learning frameworks abstract away the numerical mechanics behind matrix solves, automatic differentiation, and physical conservation checks. For applied engineering in subsurface energy systems and satellite orbital analytics, teams need deterministic, memory-bounded (`< 2 GB` RAM) baselines that verify gradients against finite differences and validate physical invariants (flux balance and orbital energy/momentum) without heavy GPU dependencies.
+
+## Current Status & Scope
+
+- **Live on `main` (Phase 01 Foundation)**: Python package layout (`src/ai_math_foundations/`), `pyproject.toml` configuration (`Python >= 3.12`, `NumPy >= 2.0`), automated GitHub Actions CI running `ruff check .` and `pytest -v` (`3/3` smoke tests passing across Python `3.12` and `3.14`), and Ed25519 SSH-signed trunk-based git history.
+- **In Progress / Planned (Not Yet Merged on `main`)**: Linear algebra primitives (`dot`, `norm`, `projection`, linear solves), unit-validated SI/field Darcy flow conversions (`0.001127`), reverse-mode scalar `Value` DAG autograd, vectorized `50x50` 2D steady-state Darcy pressure solver, Keplerian/SGP4 propagation, and `cProfile`/`tracemalloc` benchmarks.
+
+## Target Architecture
 
 - **Linear Algebra & Domain Physics**: Pure-NumPy vector/matrix primitives (`dot`, `norm`, `projection`, linear solves), unit-validated SI/field Darcy flow conversions (`0.001127`), and Keplerian orbital state vectors.
 - **Reverse-Mode Scalar Autograd**: Lightweight DAG `Value` node with topological-sort backpropagation (`+`, `*`, `**`, `exp`, `log`, `tanh`, `ReLU`), numerically verified against central finite differences (`< 1e-5` max error, zero `NaN`/`inf` leaks).
@@ -16,14 +25,28 @@ First-principles numerical linear algebra, reverse-mode scalar automatic differe
 
 ## Development Milestones
 
-| Phase | Component | Verification Target |
-| :--- | :--- | :--- |
-| **01** | Packaging, Linear Algebra & Domain Formulation | Signed trunk-based workflow, `dot`/`norm`/`projection`/`solve` primitives, SI/field Darcy formulation, and Keplerian state-vector conversions |
-| **02** | Reverse-Mode Scalar Autograd Engine | DAG `Value` engine + topological backward pass verified against central finite differences (`< 1e-5` error) with `25+` unit assertions |
-| **03** | 2D Darcy Finite-Difference Grid & Orbital Propagation | Vectorized `50x50` Darcy solver (`< 1e-6` flux residual), 100-orbit invariant check, and pure-Python vs. NumPy benchmarks |
-| **04** | Profiling, ADRs & `v1.0.0` Release | Memory/runtime profile audit, `docs/adr/0001-*.md`, green CI across Python `3.12`/`3.14`, and signed `v1.0.0` tag |
+| Phase | Status | Component | Verification Target |
+| :--- | :--- | :--- | :--- |
+| **01** | `In Progress` | Packaging, Linear Algebra & Domain Formulation | `pyproject.toml`, CI (`3/3` smoke tests on Python `3.12`/`3.14`), and signed trunk workflow live on `main`; `dot`/`norm`/`projection`/`solve`, SI/field Darcy formulation, and Keplerian state-vector conversions in progress |
+| **02** | `Planned` | Reverse-Mode Scalar Autograd Engine | DAG `Value` engine + topological backward pass verified against central finite differences (`< 1e-5` error) with `25+` unit assertions |
+| **03** | `Planned` | 2D Darcy Finite-Difference Grid & Orbital Propagation | Vectorized `50x50` Darcy solver (`< 1e-6` flux residual), 100-orbit invariant check, and pure-Python vs. NumPy benchmarks |
+| **04** | `Planned` | Profiling, ADRs & `v1.0.0` Release | Memory/runtime profile audit, `docs/adr/0001-*.md`, green CI across Python `3.12`/`3.14`, and signed `v1.0.0` tag |
 
-## Local Development Setup
+## Repository Layout
+
+```text
+ai-math-foundations/
+├── .github/workflows/ci.yml        # Ruff lint + pytest matrix (Python 3.12, 3.14)
+├── src/ai_math_foundations/
+│   └── __init__.py                 # Package root (__version__ = "0.1.0")
+├── tests/
+│   └── test_smoke.py               # 3/3 smoke tests (version, Python >= 3.12, NumPy)
+├── LICENSE                         # MIT License
+├── pyproject.toml                  # Build metadata, NumPy >= 2.0, Ruff & Pytest config
+└── README.md
+```
+
+## Quickstart & Local Verification
 
 Create an isolated virtual environment and install development dependencies:
 
