@@ -5,7 +5,7 @@ build-backend = "setuptools.build_meta"
 [project]
 name = "ai-math-foundations"
 version = "0.1.0"
-description = "First-principles linear algebra, reverse-mode scalar autograd, 2D Darcy reservoir solvers, and Keplerian/SGP4 orbital propagation in pure Python and NumPy."
+description = "First-principles linear algebra, reverse-mode scalar autograd, and 2D/radial Darcy subsurface reservoir solvers in pure Python and NumPy."
 readme = "README.md"
 license = { file = "LICENSE" }
 requires-python = ">=3.12"
